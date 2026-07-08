@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flame/extensions.dart'; // لكي يتعرف على Vector2 إذا استخدمته
 
 class Infocity {
 
@@ -93,6 +94,71 @@ class Infocity {
 
           ],
         ),
+      ),
+    );
+  }
+}
+
+
+
+
+class CastleMenuWidget {
+
+  // 👈 الميثود الأساسية التي تبني القائمة الطافية
+  Widget buildCastleMenu({
+    required BuildContext context,
+    required dynamic game, // مررنا dynamic أو كلاس اللعبة لكي يتحكم بالـ overlays
+    required Offset screenPos, // نمرر موقع القلعة على الشاشة محسوباً جاهزاً
+  }) {
+    return Stack(
+      children: [
+        Positioned(
+          // نستخدم الإحداثيات الممررة لتحديد مكان الأزرار في الهواء فوق القلعة
+          top: screenPos.dy - 60,
+          left: screenPos.dx - 40,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              // 1. زر الهجوم ⚔️
+              _buildRoundButton(Icons.gps_fixed, Colors.red, () {
+                print("أمر الهجوم على القلعة!");
+                game.overlays.remove('CastleMenu');
+              }),
+              const SizedBox(width: 8),
+
+              // 2. زر التجسس 👁️
+              _buildRoundButton(Icons.visibility, Colors.blue, () {
+                print("بدء عملية التجسس!");
+                game.overlays.remove('CastleMenu');
+              }),
+              const SizedBox(width: 8),
+
+              // 3. زر التفاصيل ℹ️
+              _buildRoundButton(Icons.info_outline, Colors.amber, () {
+                print("فتح تفاصيل المبنى!");
+                game.overlays.remove('CastleMenu');
+              }),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  // 👈 الميثود المساعدة الخاصة بتصميم الزر الدائري (تم نقلها هنا لتنظيف كود الـ main)
+  Widget _buildRoundButton(IconData icon, Color color, VoidCallback onTap) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.all(10),
+        decoration: BoxDecoration(
+          color: color.withOpacity(0.85),
+          shape: BoxShape.circle,
+          boxShadow: const [
+            BoxShadow(color: Colors.black26, blurRadius: 4, offset: Offset(0, 2))
+          ],
+        ),
+        child: Icon(icon, color: Colors.white, size: 35),
       ),
     );
   }
